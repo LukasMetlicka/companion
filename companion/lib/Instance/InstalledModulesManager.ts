@@ -333,6 +333,43 @@ export class InstanceInstalledModulesManager {
 		})
 	}
 
+	/**
+	 * Install a module package (a gzipped tar with companion/manifest.json), as the UI's "Import module package"
+	 * does: the REST API's way in. Custom modules are only accepted from the local machine unless restricted
+	 * modules are enabled. A version already on disk is left as it is (installed: false).
+	 */
+	async installModulePackage(
+		tarGz: Buffer,
+		isLocalClient: () => boolean
+	): Promise<{ moduleType: string; moduleId: string; versionId: string; installed: boolean }> {
+		if (!this.#appInfo.options.enableRestrictedModules && !isLocalClient()) {
+			throw new ModulePackageError(
+				'forbidden',
+				'Importing custom modules is only allowed from the local machine. ' +
+					describeHowToEnableDangerousFeature('--enable-restricted-modules', 'COMPANION_ENABLE_RESTRICTED_MODULES')
+			)
+		}
+		const data = await gunzipP(tarGz, { maxOutputLength: MAX_DECOMPRESSED_MODULE_TAR_SIZE }).catch(() => null)
+		if (!data) throw new ModulePackageError('invalid', 'Not a gzipped module package')
+		const manifest = await extractManifestFromTar(data).catch(() => null)
+		if (!manifest) throw new ModulePackageError('invalid', "Doesn't look like a valid module, missing manifest")
+		if (!semver.parse(manifest.version, { loose: true }))
+			throw new ModulePackageError('invalid', `Invalid module version: ${manifest.version}`)
+
+		const result = {
+			moduleType: manifest.type ?? 'connection',
+			moduleId: manifest.id,
+			versionId: manifest.version,
+			installed: false,
+		}
+		const moduleDir = path.join(this.#getModulesDirForType(manifest.type), `${manifest.id}-${manifest.version}`)
+		if (fs.existsSync(moduleDir)) return result
+
+		const error = await this.#installModuleFromTarBuffer(moduleDir, manifest, data, null)
+		if (error) throw new ModulePackageError('invalid', error)
+		return { ...result, installed: true }
+	}
+
 	async #installModuleVersionFromStore(
 		moduleType: ModuleInstanceType,
 		moduleId: string,
@@ -514,6 +551,15 @@ export class InstanceInstalledModulesManager {
 		}
 
 		return null
+	}
+}
+
+/** Why a module package was refused: forbidden (not local) or invalid */
+export class ModulePackageError extends Error {
+	readonly code: 'forbidden' | 'invalid'
+	constructor(code: 'forbidden' | 'invalid', message: string) {
+		super(message)
+		this.code = code
 	}
 }
 

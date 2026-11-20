@@ -96,7 +96,7 @@ export function createTrpcWsContextFactory(trustedProxies: string | undefined) {
  * Returns true for loopback addresses and for any address belonging to one of this machine's own
  * network interfaces (so opening the UI on the host's LAN address still counts as local).
  */
-function makeIsLocalClient(clientIp: string | undefined): () => boolean {
+export function makeIsLocalClient(clientIp: string | undefined): () => boolean {
 	let cached: boolean | undefined
 	return () => {
 		if (cached === undefined) cached = computeIsLocalClient(clientIp)

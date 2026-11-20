@@ -2632,6 +2632,272 @@
 				"tags": ["Connections"]
 			}
 		},
+		"/connections/v1/import": {
+			"post": {
+				"description": "Create a connection with its settings from another Companion, in one step. The config and secrets are stored as given (as Companion's config import does), so the module needn't be running; the connection starts once they are in place unless it is created disabled.",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"additionalProperties": false,
+								"properties": {
+									"config": {
+										"additionalProperties": {
+											"nullable": true
+										},
+										"default": {},
+										"description": "Connection config, stored as given (not checked against the module).",
+										"example": {
+											"host": "10.0.0.38"
+										},
+										"type": "object"
+									},
+									"disabled": {
+										"default": false,
+										"description": "Create it disabled.",
+										"type": "boolean"
+									},
+									"label": {
+										"description": "Display name for the new connection.",
+										"example": "kumo38",
+										"minLength": 1,
+										"type": "string"
+									},
+									"moduleId": {
+										"description": "Connection module id, such as \"aja-kumo\".",
+										"example": "aja-kumo",
+										"minLength": 1,
+										"type": "string"
+									},
+									"secrets": {
+										"additionalProperties": {
+											"nullable": true
+										},
+										"default": {},
+										"description": "Secret config values, stored as given.",
+										"example": {},
+										"type": "object"
+									},
+									"updatePolicy": {
+										"default": "stable",
+										"description": "Module version update policy.",
+										"enum": ["manual", "stable", "beta"],
+										"type": "string"
+									},
+									"versionId": {
+										"default": null,
+										"description": "Module version to use. Null: the newest compatible stable version. If it is not installed, Companion queues installation from the module store.",
+										"example": "2.1.0",
+										"minLength": 1,
+										"nullable": true,
+										"type": "string"
+									}
+								},
+								"required": ["moduleId", "label"],
+								"type": "object"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"data": {
+											"id": "KJA1isEECHRDBTFjx-7tf"
+										}
+									},
+									"properties": {
+										"data": {
+											"example": {
+												"id": "KJA1isEECHRDBTFjx-7tf"
+											},
+											"properties": {
+												"id": {
+													"description": "Id of the new connection.",
+													"type": "string"
+												}
+											},
+											"required": ["id"],
+											"type": "object"
+										}
+									},
+									"required": ["data"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Connection created"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Bad request"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Unauthorized"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Not found"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": ["connections", "write"]
+					}
+				],
+				"summary": "Import a connection",
+				"tags": ["Connections"]
+			}
+		},
 		"/connections/v1/move": {
 			"patch": {
 				"description": "Moves connections atomically. Operations are evaluated in request order against the result of preceding operations.",
@@ -8986,6 +9252,752 @@
 				],
 				"summary": "Validate feedback options",
 				"tags": ["Definitions"]
+			}
+		},
+		"/modules/v1/{moduleId}/versions/{versionId}": {
+			"get": {
+				"description": "Where a connection module version comes from: shipped with Companion, the module store, or a package imported by hand (which another Companion can't fetch by itself).",
+				"parameters": [
+					{
+						"description": "Connection module id, such as \"aja-kumo\".",
+						"in": "path",
+						"name": "moduleId",
+						"required": true,
+						"schema": {
+							"description": "Connection module id, such as \"aja-kumo\".",
+							"minLength": 1,
+							"type": "string"
+						}
+					},
+					{
+						"description": "Module version id, such as \"1.2.0\", or \"builtin\" / \"dev\".",
+						"in": "path",
+						"name": "versionId",
+						"required": true,
+						"schema": {
+							"description": "Module version id, such as \"1.2.0\", or \"builtin\" / \"dev\".",
+							"minLength": 1,
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"data": {
+											"inStore": false,
+											"moduleId": "potato-alexa35",
+											"name": "ARRI ALEXA 35",
+											"packageAvailable": true,
+											"source": "installed",
+											"versionId": "0.3.1"
+										}
+									},
+									"properties": {
+										"data": {
+											"example": {
+												"inStore": false,
+												"moduleId": "potato-alexa35",
+												"name": "ARRI ALEXA 35",
+												"packageAvailable": true,
+												"source": "installed",
+												"versionId": "0.3.1"
+											},
+											"properties": {
+												"inStore": {
+													"description": "Whether the module store (as last fetched) offers this version, so another Companion can install it by itself. False for modules imported as packages.",
+													"type": "boolean"
+												},
+												"moduleId": {
+													"description": "Connection module id.",
+													"type": "string"
+												},
+												"name": {
+													"description": "Display name of the module.",
+													"type": "string"
+												},
+												"packageAvailable": {
+													"description": "Whether the package endpoint can supply this version (installed ones).",
+													"type": "boolean"
+												},
+												"source": {
+													"description": "builtin: shipped with Companion; dev: from the developer modules folder; installed: installed from the store or a package.",
+													"enum": ["builtin", "dev", "installed"],
+													"type": "string"
+												},
+												"versionId": {
+													"description": "Module version id.",
+													"type": "string"
+												}
+											},
+											"required": ["moduleId", "versionId", "name", "source", "inStore", "packageAvailable"],
+											"type": "object"
+										}
+									},
+									"required": ["data"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "The module version"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Bad request"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Unauthorized"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Not found"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": ["connections", "read"]
+					}
+				],
+				"summary": "Get a module version",
+				"tags": ["Modules"]
+			}
+		},
+		"/modules/v1/{moduleId}/versions/{versionId}/package": {
+			"get": {
+				"description": "The installed package of a module version, as a gzipped tar Companion can import. X-Content-SHA256 holds its hash. Builtin and dev modules have none (409).",
+				"parameters": [
+					{
+						"description": "Connection module id, such as \"aja-kumo\".",
+						"in": "path",
+						"name": "moduleId",
+						"required": true,
+						"schema": {
+							"description": "Connection module id, such as \"aja-kumo\".",
+							"minLength": 1,
+							"type": "string"
+						}
+					},
+					{
+						"description": "Module version id, such as \"1.2.0\", or \"builtin\" / \"dev\".",
+						"in": "path",
+						"name": "versionId",
+						"required": true,
+						"schema": {
+							"description": "Module version id, such as \"1.2.0\", or \"builtin\" / \"dev\".",
+							"minLength": 1,
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/gzip": {
+								"schema": {
+									"format": "binary",
+									"type": "string"
+								}
+							}
+						},
+						"description": "The package"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Bad request"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Unauthorized"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Not found"
+					},
+					"409": {
+						"description": "Builtin or dev module: no package"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": ["connections", "read"]
+					}
+				],
+				"summary": "Download a module package",
+				"tags": ["Modules"]
+			}
+		},
+		"/modules/v1/packages": {
+			"post": {
+				"description": "Install a connection module from its package (a gzipped tar with companion/manifest.json), as \"Import module package\" in the UI does. Only accepted from the local machine unless Companion runs with --enable-restricted-modules. A version already installed is left as it is (200, installed false).",
+				"requestBody": {
+					"content": {
+						"application/gzip": {
+							"schema": {
+								"format": "binary",
+								"type": "string"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"data": {
+											"installed": true,
+											"moduleId": "potato-alexa35",
+											"moduleType": "connection",
+											"versionId": "0.3.1"
+										}
+									},
+									"properties": {
+										"data": {
+											"example": {
+												"installed": true,
+												"moduleId": "potato-alexa35",
+												"moduleType": "connection",
+												"versionId": "0.3.1"
+											},
+											"properties": {
+												"installed": {
+													"description": "false: this version was already installed and was left as it is.",
+													"type": "boolean"
+												},
+												"moduleId": {
+													"description": "Module id from its manifest.",
+													"type": "string"
+												},
+												"moduleType": {
+													"description": "Module type from its manifest, e.g. \"connection\".",
+													"type": "string"
+												},
+												"versionId": {
+													"description": "Module version from its manifest.",
+													"type": "string"
+												}
+											},
+											"required": ["moduleType", "moduleId", "versionId", "installed"],
+											"type": "object"
+										}
+									},
+									"required": ["data"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Already installed"
+					},
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"data": {
+											"installed": true,
+											"moduleId": "potato-alexa35",
+											"moduleType": "connection",
+											"versionId": "0.3.1"
+										}
+									},
+									"properties": {
+										"data": {
+											"example": {
+												"installed": true,
+												"moduleId": "potato-alexa35",
+												"moduleType": "connection",
+												"versionId": "0.3.1"
+											},
+											"properties": {
+												"installed": {
+													"description": "false: this version was already installed and was left as it is.",
+													"type": "boolean"
+												},
+												"moduleId": {
+													"description": "Module id from its manifest.",
+													"type": "string"
+												},
+												"moduleType": {
+													"description": "Module type from its manifest, e.g. \"connection\".",
+													"type": "string"
+												},
+												"versionId": {
+													"description": "Module version from its manifest.",
+													"type": "string"
+												}
+											},
+											"required": ["moduleType", "moduleId", "versionId", "installed"],
+											"type": "object"
+										}
+									},
+									"required": ["data"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Installed"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Bad request"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Unauthorized"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"error": {
+											"code": "unauthorized",
+											"message": "Missing bearer token"
+										}
+									},
+									"properties": {
+										"error": {
+											"properties": {
+												"code": {
+													"description": "Machine-readable error code.",
+													"example": "unauthorized",
+													"type": "string"
+												},
+												"details": {
+													"description": "Additional structured details about the error.",
+													"nullable": true
+												},
+												"message": {
+													"description": "Human-readable error message.",
+													"example": "Missing bearer token",
+													"type": "string"
+												}
+											},
+											"required": ["code", "message"],
+											"type": "object"
+										}
+									},
+									"required": ["error"],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Not found"
+					},
+					"422": {
+						"description": "Not a valid module package"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": ["connections", "write"]
+					}
+				],
+				"summary": "Install a module package",
+				"tags": ["Modules"]
 			}
 		},
 		"/pages/v1": {
