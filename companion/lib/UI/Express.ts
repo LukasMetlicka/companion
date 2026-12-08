@@ -109,6 +109,10 @@ export class UIExpress {
 			next()
 		})
 
+		// potato: the REST API takes bigger JSON bodies than the default 100 kB, since a generated button (a
+		// keypad's Enter, with a branch per flow) can be larger. Parsed here first, so the parser below skips them.
+		this.app.use(REST_API_BASE_PATH, Express.json({ strict: false, limit: '16mb' }))
+
 		// parse application/json
 		this.app.use(Express.json({ strict: false }))
 
